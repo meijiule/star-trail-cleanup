@@ -1,0 +1,16 @@
+{
+  "name": "star-trail-cleanup-marketplace",
+  "description": "Tools for astrophotography timelapses: clean star-trail videos by removing the moon trail, car light ribbons and aircraft beacon lines while keeping the star trails.",
+  "owner": {
+    "name": "meijiule"
+  },
+  "plugins": [
+    {
+      "name": "star-trail-cleanup",
+      "source": "./",
+      "description": "Clean star-trail timelapse videos: remove the moon trail (thick bright bar), car light trails and aircraft beacon lines while keeping the star trails and static city lights.",
+      "category": "media",
+      "keywords": ["star-trails", "timelapse", "video-editing", "astrophotography", "opencv", "ffmpeg"]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "sky": {
+    "sky_max_y": 845
+  },
+  "bottom": {
+    "top": 845,
+    "seed_min_y": 956,
+    "water_min_y": 975,
+    "keep_boxes": [[1866, 1892, 976, 1010]]
+  },
+  "color": {
+    "color": "R",
+    "sky_max_y": 845
+  },
+  "encode": {
+    "crf": 14,
+    "preset": "slow",
+    "tune": "grain",
+    "pix_fmt": "yuvj420p",
+    "colorspace": "bt470bg",
+    "keyint": 60
+  }
+}

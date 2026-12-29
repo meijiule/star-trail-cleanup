@@ -1,0 +1,12 @@
+{
+  "name": "star-trail-cleanup",
+  "version": "0.1.0",
+  "description": "Claude Code skill: clean star-trail timelapse videos by removing the moon trail, car light ribbons and aircraft beacon trails while keeping the star trails.",
+  "author": {
+    "name": "meijiule"
+  },
+  "homepage": "https://github.com/meijiule/star-trail-cleanup",
+  "repository": "https://github.com/meijiule/star-trail-cleanup",
+  "license": "MIT",
+  "keywords": ["claude-skill", "video-editing", "astrophotography", "star-trails", "timelapse", "opencv", "ffmpeg"]
+}

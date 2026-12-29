@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+sta_work/
+sta_analyze/
+sta_verify/
