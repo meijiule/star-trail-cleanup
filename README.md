@@ -1,5 +1,46 @@
 # star-trail-cleanup
 
+中文说明 · [English ↓](#english)
+
+## 中文说明
+
+**星轨延时视频清理技能** —— 一个 [Claude Code](https://claude.com/claude-code) 技能（含可独立运行的 Python 脚本），
+自动去掉星轨延时视频里影响观感的"杂光"，同时**保留星轨本身**：
+
+| 阶段 | 去掉 | 保留 |
+|---|---|---|
+| `sky` | 天空中最粗最亮的移动光条：**月亮轨迹**（"最大的亮条"）、激光等，连同它的光晕 | 所有细星轨，包括紧贴光晕、甚至从光晕下方穿过的那几条 |
+| `bottom` | 画面下方的**车流灯光轨迹**（车灯拉出的光带）及其水面倒影 | 城市天际线、路灯、信号灯等静态灯光 |
+| `color` | 天空中细而鲜艳的**飞机航行灯轨迹**（红 / 绿 / 蓝线） | 从线条下面穿过的暗星轨（自动拟合并续画，保持连续） |
+
+实测于一条 1920×1080、851 帧（28.4 秒）的星轨延时视频：三类杂光一遍全部去除，输出用 libx264 CRF 14
+重新编码（约 26 MB，PSNR ≈ 47 dB）；效果对比见下方 [Before / After](#before--after)。
+
+**安装（Claude Code）**
+
+```
+/plugin marketplace add meijiule/star-trail-cleanup
+/plugin install star-trail-cleanup@star-trail-cleanup-marketplace
+```
+
+或一步到位（Claude Code ≥ 2.1.337）：`/plugin install meijiule/star-trail-cleanup`；
+也可以手动把 `skills/star-trail-cleanup/` 复制到 `~/.claude/skills/`。
+
+**使用**：装好后直接用自然语言告诉 Claude Code 即可，例如
+*"把这段星轨延时视频里的月亮亮条和下面车流的灯删掉"*、*"视频右边那两条红线去掉"*。
+不经过 Claude 也可以直接跑命令行脚本（见 [Usage](#usage-from-a-shell-without-claude)），
+需要 `ffmpeg` 以及 Python 3 + `opencv-python` / `numpy` / `scipy`。
+
+**适用范围**
+
+- 逐帧"最大值 / 变亮（lighten）"叠加生成的星轨延时（帧 N = 前 N 张照片逐像素最亮值）。`bottom` 阶段依赖这一点
+  （第 0 帧当作干净底图）；`sky`、`color` 是逐帧处理，对普通延时同样有效。
+- 固定机位。杂光出现后在画面中的位置固定（可容忍几像素漂移）。
+
+---
+
+## English
+
 A [Claude Code](https://claude.com/claude-code) **skill** (with standalone Python
 scripts) that cleans up **star-trail timelapse videos**: it removes unwanted moving
 lights while keeping the star trails themselves.
@@ -143,18 +184,6 @@ skills/star-trail-cleanup/examples/config.json  full worked config for the refer
 docs/                             before/after screenshots + animated comparison GIF
 LICENSE                           MIT
 ```
-
-## 中文简介
-
-这是一个 Claude Code 技能 + 独立 Python 工具集，用于清理**星轨延时视频**：
-
-- 去掉天空中最粗最亮的条（月亮轨迹 / 激光等）及其光晕，保留其余星轨；
-- 去掉画面下方的车流灯光轨迹与水面倒影，保留城市天际线、路灯等静态灯光；
-- 去掉飞机红/绿/蓝航行灯细线，并自动补全被压住的星轨。
-
-安装：`/plugin marketplace add meijiule/star-trail-cleanup`，然后
-`/plugin install star-trail-cleanup@star-trail-cleanup-marketplace`；或把
-`skills/star-trail-cleanup/` 复制到 `~/.claude/skills/`。
 
 ## License
 
