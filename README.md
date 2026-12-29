@@ -14,6 +14,25 @@ Verified on a 1920×1080, 851-frame (28.4 s) cumulative star-trail timelapse: al
 artifacts removed in one pass, output re-encoded with libx264 CRF 14 (~26 MB, PSNR ≈
 47 dB vs the processed frames, channel drift < 0.5 level).
 
+## Before / After
+
+Animated comparison (top: original, bottom: cleaned) over the whole clip:
+
+<img src="docs/before_after_timelapse.gif" width="480" alt="Animated before/after of the cleaned star-trail timelapse">
+
+Full frame, last frame of the clip — the moon trail, the car light ribbons and the red
+beacon lines are gone, the star trails remain:
+
+<img src="docs/before_after_full.jpg" width="900" alt="Full frame before/after">
+
+| moon trail (sky) | red beacon lines |
+|---|---|
+| <img src="docs/before_after_moon.jpg" width="440" alt="Moon trail before/after"> | <img src="docs/before_after_red_beacons.jpg" width="440" alt="Red beacon lines before/after — crossing star trail restored"> |
+
+Car light ribbons and their reflections on the water (bottom strip, same frame):
+
+<img src="docs/before_after_car_lights.jpg" width="900" alt="Car light trails before/after">
+
 ## Install
 
 ### As a Claude Code plugin (recommended)
@@ -121,6 +140,7 @@ skills/star-trail-cleanup/
   scripts/                        sta_analyze / sta_run / sta_verify + stage modules
   references/playbook.md          method details, parameter cheat-sheet, fixes
 skills/star-trail-cleanup/examples/config.json  full worked config for the reference video
+docs/                             before/after screenshots + animated comparison GIF
 LICENSE                           MIT
 ```
 
