@@ -202,14 +202,33 @@ cv2.imwrite("check.png", big)
 ffmpeg -f rawvideo -pix_fmt bgr24 -s WxH -r <exact fps, e.g. 30000/1001> -i - \
   -vf scale=in_range=full:out_range=full:out_color_matrix=bt601:in_color_matrix=bt601,format=yuvj420p \
   -c:v libx264 -preset slow -crf 14 -tune grain -x264-params keyint=60:min-keyint=30 \
-  -color_range pc -colorspace bt470bg -color_primaries bt470bg -color_trc bt709 \
+  -color_range pc -colorspace bt470bg -color_primaries bt709 -color_trc bt709 \
   -movflags +faststart -an OUT.mp4
 ```
 
 Reference: 851 frames → 26 MB (7.3 Mbps), PSNR ≈ 47 dB vs the processed frames, channel
-mean drift < 0.5 level. `-tune grain` matters for the noisy night sky; `crf 12` gives
-more margin on star-trail sharpness at ~1.5× size. Source MJPEG is full-range BT.470BG
-(≈ BT.601) — keep those flags or colours shift.
+mean drift < 0.5 level. `-tune grain` matters for the noisy night sky.
+
+**Colour tagging.** Source MJPEG is full-range BT.470BG (≈ BT.601), so encode with
+matrix `bt470bg` + full range. Tag the *primaries* as `bt709`, not `bt470bg`:
+AVFoundation/QuickTime reports a colour space of "unknown" for `bt470bg` primaries in
+HD which makes players colour-manage the file unpredictably; with `bt709` primaries
+AVFoundation renders it as standard CoreMedia709 and matches the source AVI.
+
+**Quality / bitrate ladder** (measured on the reference clip, 60-frame samples):
+
+| setting | full-clip size | sky PSNR vs source | note |
+|---|---|---|---|
+| `-crf 14 -tune grain` | ~26 MB (7.3 Mbps) | ≈ 50.8 dB | quick preview / sharing |
+| `-crf 8 -tune grain` | ~74 MB (21 Mbps) | ≈ 52.8 dB | High profile, maximum compatibility |
+| `-crf 0 -tune grain -preset medium` | ~85–95 MB (25 Mbps) | ≈ 63.8 dB | x264 lossless (YUV); writes "High 4:4:4 Predictive" profile — plays in QuickTime/AVFoundation, VLC, ffmpeg, but some mobile/hardware decoders refuse that profile |
+
+Set it in the config: `"encode": {"crf": 0, "preset": "medium"}` for lossless.
+Note the untouched sky (star trails + grain) is already visually identical to the
+source at CRF 14 (high-frequency detail energy ratio 1.00–1.01); verify with
+`sta_verify.py` rather than by bitrate. If a viewer perceives "less sharp", check
+first whether they are looking at the README GIF preview (480 px, 96 colours), then
+whether the player mis-handles colour tags (see above).
 
 ---
 

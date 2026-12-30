@@ -71,7 +71,7 @@ def main():
         "-vf", f"scale=in_range=full:out_range=full:out_color_matrix=bt601:in_color_matrix=bt601,format={enc['pix_fmt']}",
         "-c:v", "libx264", "-preset", str(enc["preset"]), "-crf", str(enc["crf"]), "-tune", str(enc["tune"]),
         "-x264-params", f"keyint={enc['keyint']}:min-keyint={max(1, enc['keyint'] // 2)}",
-        "-color_range", "pc", "-colorspace", enc["colorspace"], "-color_primaries", "bt470bg", "-color_trc", "bt709",
+        "-color_range", "pc", "-colorspace", enc["colorspace"], "-color_primaries", "bt709", "-color_trc", "bt709",
         "-movflags", "+faststart", "-an", a.out,
     ]
     encp = subprocess.Popen(cmd, stdin=subprocess.PIPE)
